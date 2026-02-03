@@ -1,0 +1,380 @@
+/* ==========================================================================
+   1. GENERAL ADMIN & FIELD BUILDER STYLES
+   ========================================================================== */
+.po-field-builder {
+    padding: 15px;
+    border: 1px solid #ccd0d4;
+    background-color: #fff;
+    border-radius: 4px;
+}
+
+.cvp-po-groups-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+}
+
+.cvp-po-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.cvp-po-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.cvp-po-card-header h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.cvp-po-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 420px;
+    overflow: auto;
+    padding-right: 6px;
+}
+
+.cvp-po-group-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.cvp-po-group-item.active {
+    border-color: #2271b1;
+    background: #edf6ff;
+    font-weight: 600;
+}
+
+.cvp-po-empty {
+    color: #6b7280;
+    font-size: 12px;
+    padding: 10px;
+    border: 1px dashed #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.po-product-toolbar {
+    padding: 15px;
+    background-color: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 8px;
+}
+
+.po-product-toolbar .spinner {
+    float: none;
+    vertical-align: middle;
+    visibility: hidden;
+    margin: 0;
+}
+
+.po-product-toolbar .spinner.is-active {
+    visibility: visible;
+}
+
+.po-field-group {
+    border: 1px solid #e5e7eb;
+    margin-bottom: 12px;
+    background: #fff;
+    border-radius: 8px;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.po-field-group:hover {
+    border-color: #b4b9be;
+}
+
+.po-field-handle {
+    cursor: pointer;
+    padding: 12px 15px;
+    margin: 0;
+    background: #f9fafb;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.po-field-handle a.po-remove-field {
+    text-decoration: none;
+    color: #b32d2e;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.po-field-handle a.po-remove-field:hover {
+    color: #dc3232;
+}
+
+.po-field-label-preview {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.po-field-type-preview {
+    color: #50575e;
+    margin-left: 10px;
+    font-size: 11px;
+    background-color: #e0e0e0;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.po-field-settings {
+    padding: 20px;
+    background: #fff;
+}
+
+.po-field-group.closed .po-field-settings { display: none; }
+.po-field-group.open .po-field-settings { display: block; }
+.po-field-group.closed .po-field-handle { border-bottom: none; }
+
+.po-field-setting { margin-bottom: 15px; }
+.po-field-setting label { font-weight: 600; display: block; margin-bottom: 6px; }
+.po-field-setting select,
+.po-field-setting input[type="text"] { width: 100%; }
+
+.po-field-placeholder {
+    height: 50px;
+    background: #f0f0f1;
+    border: 1px dashed #c3c4c7;
+    margin-bottom: 12px;
+}
+
+.po-options-container {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.po-options-container h4 { margin: 0 0 15px 0; font-size: 14px; }
+.po-option { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+.po-option input { flex-grow: 1; }
+.po-option--product input:last-of-type { max-width: 100px; }
+
+.po-option-handle {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    cursor: move;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23888" d="M4 14h12v1H4zm0-5h12v1H4zm0-5h12v1H4z"></path></svg>') center/16px no-repeat;
+}
+
+.po-remove-option {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23b32d2e" d="M14.95 6.45l-1.414-1.414L10 8.586 6.464 5.036 5.05 6.45 8.586 10l-3.536 3.55 1.414 1.414L10 11.414l3.536 3.55 1.414-1.414L11.414 10z"></path></svg>') center no-repeat;
+}
+
+.po-option .po-image-uploader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.po-image-preview-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.po-image-preview {
+    width: 42px;
+    height: 42px;
+    background-color: #f0f0f1;
+    border: 1px solid #dcdcde;
+    border-radius: 3px;
+    background-size: cover;
+    background-position: center;
+}
+
+.po-image-preview:after {
+    content: 'No Img';
+    font-size: 8px;
+    color: #a7aaad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-transform: uppercase;
+}
+
+.po-image-preview[style*="background-image"]:after {
+    display: none;
+}
+
+.po-remove-image-button {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    background-color: #b32d2e;
+    border-radius: 50%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="white"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>');
+    background-size: 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-indent: -9999px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.po-rules-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+    align-items: flex-start;
+}
+
+.po-rules-form-card {
+    flex: 0 0 360px;
+}
+
+.po-rules-list {
+    flex: 1;
+}
+
+.po-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    padding: 25px;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.po-card h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.4em;
+    color: #1d2327;
+}
+
+.po-form-group {
+    margin-bottom: 20px;
+}
+
+.po-form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1d2327;
+}
+
+.po-form-group select {
+    width: 100%;
+    height: 35px;
+}
+
+.po-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.po-editing-row {
+    background-color: #f0f7ff !important;
+    border-left: 4px solid #2271b1 !important;
+}
+
+.po-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.po-badge-global {
+    background: #e5f5fa;
+    color: #0073aa;
+    border: 1px solid #72aee6;
+}
+
+.po-badge-cat {
+    background: #f0f0f1;
+    color: #50575e;
+    border: 1px solid #dcdcde;
+}
+
+.po-table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.po-table-actions .button {
+    padding: 0 10px;
+    height: 32px;
+    line-height: 30px;
+}
+
+.po-table-actions .po-delete-rule:hover {
+    color: #d63638;
+    border-color: #d63638;
+}
+
+.po-toast {
+    visibility: hidden;
+    min-width: 280px;
+    background-color: #1d2327;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 16px;
+    position: fixed;
+    z-index: 10000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    font-weight: 500;
+}
+
+@media (max-width: 980px) {
+    .cvp-po-groups-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.po-toast.show {
+    visibility: visible;
+    animation: poFadeIn 0.5s, poFadeOut 0.5s 2.5s;
+}
+
+@keyframes poFadeIn {
+    from { bottom: 0; opacity: 0; }
+    to { bottom: 30px; opacity: 1; }
+}
+
+@keyframes poFadeOut {
+    from { bottom: 30px; opacity: 1; }
+    to { bottom: 0; opacity: 0; }
+}
+
+@media (max-width: 960px) {
+    .po-rules-container { flex-direction: column; }
+    .po-rules-form-card { flex: 1; width: 100%; margin-bottom: 30px; }
+}
